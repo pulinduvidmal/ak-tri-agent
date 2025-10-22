@@ -1,0 +1,4 @@
+{
+  "agent": "router",
+  "message": "Summarize this: Our microscopy project estimates ECM fiber metrics from multi-magnification SHG/NADH/FAD images. The pipeline includes registration (25× reference), patch extraction, contrastive embedding alignment across 10×/20×/25×, and a DV regression head. Outputs are strict JSON so downstream apps can parse plan, results, and confidence without extra formatting."
+}

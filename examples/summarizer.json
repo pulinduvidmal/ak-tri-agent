@@ -1,0 +1,4 @@
+{
+  "agent": "summarizer",
+  "message": "Our microscopy project estimates ECM fiber orientation metrics from multi-magnification SHG/NADH/FAD images. The workflow registers 10×/20× frames to a 25× reference, extracts aligned patches, learns magnification-invariant embeddings (SimCLR/RNC), and predicts directional variance via a DV regression head. We validate with SSIM/MAE across datasets and export strict JSON reports for easy downstream parsing."
+}

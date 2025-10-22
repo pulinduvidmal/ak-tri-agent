@@ -1,0 +1,6 @@
+{"bullets":["Estimates ECM fiber orientation metrics from multi-magnification SHG, NADH, and FAD microscopy images",
+"Registers 10× and 20× frames to a 25× reference image for alignment","Extracts spatially aligned image patches from registered frames",
+"Learns magnification-invariant embeddings using SimCLR or RNC approaches","Predicts directional variance with a dedicated DV regression head",
+"Validation uses SSIM and MAE metrics across different datasets","Generates strict JSON-format reports to facilitate downstream parsing and analysis"],
+
+"confidence":1}

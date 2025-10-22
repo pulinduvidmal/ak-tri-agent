@@ -42,7 +42,7 @@ summarizer = OpenAIAgent(
     handoff_description="Summarizes long texts into bullets, TL;DR, and action items.",
     instructions=(
         f"You are a crisp summarizer. {JSON_RULES} "
-        'Return {"bullets":[...],"tldr":"<1-2 sentences>","actions":[...],"confidence":0..1}. '
+        'Return {"bullets":[...],"confidence":0..1}. '
         "Keep bullets concrete and non-redundant."
     ),
 )
