@@ -11,18 +11,6 @@ JSON_RULES = (
     '{"error":"cannot_comply","reason":"<why>"}'
 )
 
-# Router Agent
-router = OpenAIAgent(
-    name="router",
-    handoff_description="Classifies intent and recommends the best agent to handle it.",
-    instructions=(
-        f"You are an intent router. {JSON_RULES} "
-        'Return {"intent":"general|analysis|summary","confidence":0..1,'
-        '"rationale":"<short reason>","suggested_agent":"general|analyst|summarizer"}. '
-        "Prefer 'analyst' for tasks that need step-by-step or calculations; "
-        "prefer 'summarizer' for condensation; else 'general'."
-    ),
-)
 
 # Analyst Agent
 analyst = OpenAIAgent(
@@ -57,6 +45,21 @@ general = OpenAIAgent(
         "Be brief; include 0-3 short notes max."
     ),
 )
+
+# Router Agent
+router = OpenAIAgent(
+    name="router",
+    handoff_description="Classifies intent and recommends the best agent to handle it.",
+    instructions=(
+        f"You are an intent router. {JSON_RULES} "
+        'Return {"intent":"general|analysis|summary","confidence":0..1,'
+        '"rationale":"<short reason>","suggested_agent":"general|analyst|summarizer"}. '
+        "Prefer 'analyst' for tasks that need step-by-step or calculations; "
+        "prefer 'summarizer' for condensation; else 'general'."
+    ),
+    handoffs=[analyst, summarizer, general]
+)
+
 
 #register
 module = OpenAIModule([router, analyst, summarizer, general])
